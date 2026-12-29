@@ -9,3 +9,4 @@ __pycache__/
 
 # Keep the measured reference-model log.
 !results/reference_run.log
+!results/demo.vcd

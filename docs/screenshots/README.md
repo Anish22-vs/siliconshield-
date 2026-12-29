@@ -1,6 +1,6 @@
 # Vivado evidence checklist
 
-No genuine SiliconShield Lite Vivado screenshots have been captured yet.
+A genuine Icarus RTL waveform is available in [the captured VCD](../../results/demo.vcd) and [its rendered plot](../assets/rtl-demo.svg). No genuine SiliconShield Lite Vivado screenshots have been captured yet.
 Run the supplied Vivado project on an installed copy of Vivado, then use the
 following checklist. Do not use screenshots from another project or mockups.
 

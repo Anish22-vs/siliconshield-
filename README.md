@@ -75,7 +75,21 @@ Four Hamming parity bits cover binary-indexed position groups, locating a corrup
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Bit | P0 | D7 | D6 | D5 | D4 | P8 | D3 | D2 | D1 | P4 | D0 | P2 | P1 |
 
-## 4. Demonstration
+## 4. Actual RTL waveform
+
+![Actual Icarus Verilog waveform from VCD data](docs/assets/rtl-demo.svg)
+
+*Genuine simulated signal transitions from the [VCD capture](results/demo.vcd), rendered into a portable diagram. Not a Vivado screenshot. [CI evidence](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573312927) and [recorded read responses](results/demo_read_responses.txt).*
+
+| Simulated read edge | Data | SBE | DBE | Syndrome |
+|:--|:--|--:|--:|--:|
+| 45 ns — clean | A5 | 0 | 0 | 0 |
+| 65 ns — one-bit fault corrected | A5 | 1 | 0 | 3 |
+| 75 ns — scrub verified | A5 | 0 | 0 | 0 |
+| 95 ns — two-bit fault detected | 00 (invalid) | 0 | 1 | 6 |
+| 115 ns — rewritten word recovered | A5 | 0 | 0 | 0 |
+
+### Independent reference demonstration
 
 The reference model below executes the same sample sequence used in the short RTL demo testbench. A stored 0xA5 is read normally, a single fault is corrected, and a double fault is detected. A subsequent rewrite recovers the uncorrectable word.
 
@@ -191,7 +205,7 @@ python model/reference_model.py
 ├── model/                       # Mathematical reference + demo trace
 ├── results/                     # Actual RTL and model validation results
 └── docs/                        # Architecture, study and verification guides
-    ├── assets/                  # Reference-model visualization
+    ├── assets/                  # RTL waveform and reference-model visualization
     └── screenshots/             # Real Vivado evidence checklist (pending)
 ```
 
