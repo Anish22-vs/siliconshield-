@@ -134,8 +134,8 @@ def main():
         "memory_single_fault_scrub_cases": scrub_cases,
         "memory_double_fault_persistence_cases": persistent_cases,
         "status": "PASS",
-        "rtl_simulation": "NOT RUN - Vivado/Icarus unavailable in build environment",
-        "synthesis": "NOT RUN"
+        "rtl_simulation": "NOT EXECUTED BY THIS MODEL; see separate RTL evidence",
+        "synthesis": "NOT EXECUTED BY THIS MODEL; see separate tool evidence"
     }
     print(json.dumps(report, indent=2))
     output = Path(__file__).resolve().parent.parent / "results" / "reference_results.json"

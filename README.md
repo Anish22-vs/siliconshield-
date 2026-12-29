@@ -8,7 +8,7 @@ A simulation-first VLSI design written in **Verilog RTL**, with an exhaustive se
 |:--|:--|:--|
 | Extended Hamming (13,8), 16-word memory | Exhaustive single-/double-bit fault injection | Artix-7 (Vivado tool-only) |
 
-> **Verification status:** Icarus Verilog RTL simulation and the Python reference model both passed all 23,552 exhaustive word-level cases. [See the successful GitHub Actions run](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573076565). Vivado synthesis, timing and screenshots remain pending; no physical FPGA deployment is claimed.
+> **Verified:** Vivado 2026.2 XSIM behavioral simulation passed, as did the independent Icarus RTL regression and Python reference model. Artix-7 synthesis completed with **119 LUTs**, **223 registers** and **+3.722 ns setup slack** against the 100 MHz clock target. [CI evidence](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573076565) · [Vivado evidence](#6-vivado-evidence). This is tool-only validation, not physical FPGA deployment or post-route timing closure.
 
 ## 1. Problem and solution
 
@@ -77,6 +77,14 @@ Four Hamming parity bits cover binary-indexed position groups, locating a corrup
 
 ## 4. Actual RTL waveform
 
+### Vivado 2026.2 behavioral simulation
+
+![Actual Vivado XSIM waveform for normal read, single-error correction, scrubbing, double-error detection and recovery](docs/screenshots/04-demo-waveform.webp)
+
+*Captured in Vivado XSIM, with inputs and outputs for the short demonstration testbench. The single-error flag asserts at 65 ns; the next read is clean. The double-error flag asserts at 95 ns.*
+
+### Independent Icarus waveform
+
 ![Actual Icarus Verilog waveform from VCD data](docs/assets/rtl-demo.svg)
 
 *Genuine simulated signal transitions from the [VCD capture](results/demo.vcd), rendered into a portable diagram. Not a Vivado screenshot. [CI evidence](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573312927) and [recorded read responses](results/demo_read_responses.txt).*
@@ -139,17 +147,66 @@ The exhaustive core case count is 256 × (1 + 13 + 78) = **23,552**. The bench f
 
 ## 6. Vivado evidence
 
-Real Vivado screenshots will be placed in [docs/screenshots](docs/screenshots/README.md) after running the project. The required capture checklist includes:
+The project was created, elaborated, behaviorally simulated and synthesized using **AMD Vivado 2026.2** for **Artix-7 xc7a35tcpg236-1**. The following are genuine screenshots captured from the user's Vivado session. The XSIM testbench reported `ALL TESTS PASSED` and the same memory helper counts as the independent Icarus test.
 
-| Evidence | Status |
-|:--|:--|
-| RTL project hierarchy and elaborated schematic | Pending capture |
-| Exhaustive behavioral simulation console | Pending capture |
-| Demo waveform showing clean, SBE, scrub and DBE | Pending capture |
-| Synthesized design and utilization | Pending capture |
-| Timing Summary (actual clock constraint, device and slack) | Pending capture |
+### 6.1 RTL project and elaboration
 
-No simulated UI screenshots or invented LUT, FF, WNS or clock results are used.
+![Actual project hierarchy in Vivado](docs/screenshots/01-project-sources.webp)
+
+![Actual elaborated RTL schematic in Vivado](docs/screenshots/02-rtl-schematic.webp)
+
+Elaborated design: 386 cells, 45 I/O ports and 867 nets. These are logical elaboration statistics, not mapped LUT utilization.
+
+### 6.2 Behavioral simulation
+
+![Vivado XSIM exhaustive testbench showing ALL TESTS PASSED](docs/screenshots/03-exhaustive-simulation.webp)
+
+| XSIM regression | Result |
+|:--|--:|
+| Exhaustive word-level cases (self-checking bench count assertion) | **23,552 passed** |
+| Memory read checks | **2,979** |
+| Memory writes via helpers | **1,488** |
+| Injected memory faults via helpers | **1,456** |
+| Test completion | **ALL TESTS PASSED** |
+| Simulated completion time | 83,106 ns |
+
+See the [short waveform above](#4-actual-rtl-waveform) for the individual error events.
+
+### 6.3 Synthesis and resource utilization
+
+![Vivado synthesis successfully completed](docs/screenshots/05-synthesis-completed.webp)
+
+![Vivado synthesis utilization: 119 Slice LUTs and 223 Slice Registers](docs/screenshots/06-synthesis-utilization.webp)
+
+| Mapped resource | Used | Device capacity | Utilization |
+|:--|--:|--:|--:|
+| Slice LUTs | **119** | 20,800 | **0.57%** |
+| Slice registers | **223** | 41,600 | **0.54%** |
+| F7 muxes | 26 | 16,300 | 0.16% |
+| F8 muxes | 13 | 8,150 | 0.16% |
+| Bonded IOBs | 45 | 106 | 42.45% |
+| BUFGCTRL | 1 | 32 | 3.13% |
+
+Percentages are calculated from the reported used and available counts.
+
+### 6.4 Timing analysis — synthesized design
+
+![Vivado timing summary with positive setup and hold slack](docs/screenshots/07-timing-summary.webp)
+
+| Metric | Measured result |
+|:--|--:|
+| Target clock period / frequency | **10 ns / 100 MHz** |
+| Worst setup slack (WNS) | **+3.722 ns** |
+| Total negative slack (TNS) | **0.000 ns** |
+| Worst hold slack (WHS) | **+0.590 ns** |
+| Total hold slack (THS) | **0.000 ns** |
+| Worst pulse-width slack (WPWS) | **+4.500 ns** |
+| Setup / hold failing endpoints | **0 / 0** |
+| Report status | **All user specified timing constraints are met** |
+
+**Scope:** These are synthesis-stage timing estimates, not post-route measurements or a measured maximum operating frequency. Only a core clock constraint is supplied; the timing report shows Check Timing (44), and no external I/O timing constraints or board pinout are provided. Full timing sign-off and physical hardware testing are outside the evidence collected.
+
+[All original Vivado captures](docs/screenshots/README.md) · [Screenshot-derived measurement record](results/vivado_verified_results.md)
 
 ## 7. Reproduce the project
 
@@ -206,7 +263,7 @@ python model/reference_model.py
 ├── results/                     # Actual RTL and model validation results
 └── docs/                        # Architecture, study and verification guides
     ├── assets/                  # RTL waveform and reference-model visualization
-    └── screenshots/             # Real Vivado evidence checklist (pending)
+    └── screenshots/             # Genuine Vivado evidence
 ```
 
 ## 9. Applications and limitations
@@ -217,6 +274,6 @@ The subsystem illustrates ECC concepts used in memory reliability and fault-tole
 
 - [Beginner guide and line-by-line RTL concepts](docs/BEGINNER_GUIDE.md)
 - [Verification plan and completion checklist](docs/VERIFICATION.md)
-- [Vivado capture instructions](docs/screenshots/README.md)
+- [Vivado evidence gallery and reproduction notes](docs/screenshots/README.md)
 
 **Core skills:** Verilog RTL · SystemVerilog · ECC · Hamming code · syndrome decoding · fault injection · self-checking verification · memory scrubbing · Vivado workflow

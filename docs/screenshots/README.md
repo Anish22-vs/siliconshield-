@@ -1,23 +1,23 @@
-# Vivado evidence checklist
+# Genuine Vivado verification screenshots
 
-A genuine Icarus RTL waveform is available in [the captured VCD](../../results/demo.vcd) and [its rendered plot](../assets/rtl-demo.svg). No genuine SiliconShield Lite Vivado screenshots have been captured yet.
-Run the supplied Vivado project on an installed copy of Vivado, then use the
-following checklist. Do not use screenshots from another project or mockups.
+These are the actual screenshots supplied from a Vivado 2026.2 session for
+SiliconShield Lite using the Artix-7 xc7a35tcpg236-1 target. Images are
+preserved as supplied and named by verification stage.
 
-| Filename to add | Capture |
+| Screenshot | Evidence |
 |---|---|
-| `01-project-sources.png` | Sources window showing the three RTL modules and both testbenches. |
-| `02-rtl-schematic.png` | Open Elaborated Design → Schematic; show encoder, protected memory, decoder. |
-| `03-exhaustive-simulation.png` | Behavioral simulation of `tb_siliconshield`: final test counts and `ALL TESTS PASSED`. |
-| `04-demo-waveform.png` | `tb_demo`: write A5, clean read, single error, scrubbed read, double error, recovery. |
-| `05-synthesis-utilization.png` | Actual synthesized design utilization from the chosen Artix-7 part. |
-| `06-timing-summary.png` | Actual timing summary, target clock, WNS and timing stage. |
+| [01-project-sources.webp](01-project-sources.webp) | Project creation and source hierarchy |
+| [02-rtl-schematic.webp](02-rtl-schematic.webp) | Elaborated RTL schematic |
+| [03-exhaustive-simulation.webp](03-exhaustive-simulation.webp) | XSIM behavioral regression conclusion, including ALL TESTS PASSED |
+| [04-demo-waveform.webp](04-demo-waveform.webp) | XSIM demonstration: clean, correction, scrub, detection, recovery |
+| [05-synthesis-completed.webp](05-synthesis-completed.webp) | Successful Vivado synthesis |
+| [06-synthesis-utilization.webp](06-synthesis-utilization.webp) | Mapped resource utilization |
+| [07-timing-summary.webp](07-timing-summary.webp) | Timing summary for synthesized design |
 
-For the waveform, show `clk`, `write_en`, `read_en`, `inject_en`,
-`fault_mask`, `addr`, `write_data`, `read_valid`, `read_data`,
-`single_error`, `double_error` and `syndrome`. Display data and masks
-in hexadecimal and flag signals in binary. Zoom to the entire demo sequence.
+[Measured values transcribed from captures](../../results/vivado_verified_results.md).
 
-Add the captures here and update the main README with Markdown image links to
-the actual filenames. Include real measured values and tool/device version.
-A synthesis report is not post-route timing or a physical hardware test.
+For reproduction use the project creation scripts in scripts/. The short demo
+has clock, commands, fault mask, read data/valid, single_error, double_error
+and syndrome signals. Timing is estimated at the synthesis stage and refers
+to the supplied clock constraint only. Physical hardware tests, full I/O
+constraints and implementation/post-route timing are not part of this evidence.
