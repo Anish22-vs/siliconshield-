@@ -83,12 +83,6 @@ Four Hamming parity bits cover binary-indexed position groups, locating a corrup
 
 *Captured in Vivado XSIM, with inputs and outputs for the short demonstration testbench. The single-error flag asserts at 65 ns; the next read is clean. The double-error flag asserts at 95 ns.*
 
-### Independent Icarus waveform
-
-![Actual Icarus Verilog waveform from VCD data](docs/assets/rtl-demo.svg)
-
-*Genuine simulated signal transitions from the [VCD capture](results/demo.vcd), rendered into a portable diagram. Not a Vivado screenshot. [CI evidence](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573312927) and [recorded read responses](results/demo_read_responses.txt).*
-
 | Simulated read edge | Data | SBE | DBE | Syndrome |
 |:--|:--|--:|--:|--:|
 | 45 ns — clean | A5 | 0 | 0 | 0 |
@@ -97,15 +91,7 @@ Four Hamming parity bits cover binary-indexed position groups, locating a corrup
 | 95 ns — two-bit fault detected | 00 (invalid) | 0 | 1 | 6 |
 | 115 ns — rewritten word recovered | A5 | 0 | 0 | 0 |
 
-### Independent reference demonstration
-
-The reference model below executes the same sample sequence used in the short RTL demo testbench. A stored 0xA5 is read normally, a single fault is corrected, and a double fault is detected. A subsequent rewrite recovers the uncorrectable word.
-
-![Reference model read-response sequence, not a Vivado screenshot](docs/assets/reference-demo.svg)
-
-*Actual Python reference model outputs visualized as a transaction trace. This is not an RTL waveform or a screenshot of Vivado.*
-
-A read-valid response with `double_error=1` has an invalid payload even though `read_data` is zero; zero is also a legitimate clean byte. Use the flags to distinguish them.
+A read-valid response with `double_error=1` has an invalid payload even though `read_data` is zero; zero is also a legitimate clean byte. Use the flags to distinguish them. The independent Icarus run also produced [raw VCD data](results/demo.vcd) and [recorded read responses](results/demo_read_responses.txt) for reproducibility.
 
 ## 5. Verification
 
@@ -262,7 +248,6 @@ python model/reference_model.py
 ├── model/                       # Mathematical reference + demo trace
 ├── results/                     # Actual RTL and model validation results
 └── docs/                        # Architecture, study and verification guides
-    ├── assets/                  # RTL waveform and reference-model visualization
     └── screenshots/             # Genuine Vivado evidence
 ```
 
