@@ -8,7 +8,7 @@ A simulation-first VLSI design written in **Verilog RTL**, with an exhaustive se
 |:--|:--|:--|
 | Extended Hamming (13,8), 16-word memory | Exhaustive single-/double-bit fault injection | Artix-7 (Vivado tool-only) |
 
-> **Verification status:** Python reference model passed 23,552 exhaustive word-level cases. RTL simulation, Vivado synthesis and timing results are not yet confirmed in this repository. No physical FPGA deployment is claimed.
+> **Verification status:** Icarus Verilog RTL simulation and the Python reference model both passed all 23,552 exhaustive word-level cases. [See the successful GitHub Actions run](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573076565). Vivado synthesis, timing and screenshots remain pending; no physical FPGA deployment is claimed.
 
 ## 1. Problem and solution
 
@@ -87,6 +87,21 @@ A read-valid response with `double_error=1` has an invalid payload even though `
 
 ## 5. Verification
 
+### Measured RTL simulation results
+
+| Icarus Verilog 12.0 testbench | Actual result |
+|:--|--:|
+| Clean word-level cases | **256 / 256** |
+| Single-bit errors corrected | **3,328 / 3,328** |
+| Double-bit errors detected | **19,968 / 19,968** |
+| Total exhaustive word-level cases | **23,552 / 23,552** |
+| Memory read checks | **2,979 passed** |
+| Memory writes via test helpers | **1,488** |
+| Injected memory faults via test helpers | **1,456** |
+| Final simulator pass marker | **ALL TESTS PASSED** |
+
+Evidence: [successful CI run](https://github.com/Anish22-vs/siliconshield-/actions/runs/52573076565) · [captured simulator output](results/rtl_verification.txt). This is genuine RTL verification using Icarus, not a Vivado screenshot or synthesis result.
+
 ### Reference-model results
 
 | Verification case | Passed / total |
@@ -151,7 +166,13 @@ vivado -mode batch -source scripts/run_vivado.tcl
 bash scripts/run_iverilog.sh
 ```
 
-The script compiles RTL + SystemVerilog tests and checks the success marker. A PowerShell equivalent is provided in `scripts/run_iverilog.ps1`.
+The script compiles RTL + SystemVerilog tests and checks the success marker. A PowerShell equivalent is provided in `scripts/run_iverilog.ps1`. To run the short demo and generate a VCD signal trace, use:
+
+```bash
+bash scripts/run_demo_iverilog.sh
+```
+
+The [GitHub Actions verification workflow](.github/workflows/verify.yml) runs the reference model, exhaustive testbench and short demo on a hosted Linux runner.
 
 ### Independent Python reference model
 
@@ -168,7 +189,7 @@ python model/reference_model.py
 ├── constraints/                 # Clock constraint
 ├── scripts/                     # Vivado and Icarus workflows
 ├── model/                       # Mathematical reference + demo trace
-├── results/                     # Actual model validation results
+├── results/                     # Actual RTL and model validation results
 └── docs/                        # Architecture, study and verification guides
     ├── assets/                  # Reference-model visualization
     └── screenshots/             # Real Vivado evidence checklist (pending)

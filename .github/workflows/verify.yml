@@ -17,3 +17,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog
       - name: Run exhaustive SystemVerilog testbench
         run: bash scripts/run_iverilog.sh
+      - name: Run short RTL waveform demo
+        run: |
+          bash scripts/run_demo_iverilog.sh
+          echo 'BEGIN_VCD'
+          cat results/demo.vcd
+          echo 'END_VCD'

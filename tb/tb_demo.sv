@@ -24,6 +24,10 @@ module tb_demo;
                                   $time, read_data, single_error, double_error, syndrome);
     endtask
     initial begin
+`ifdef IVERILOG_TRACE
+        $dumpfile("results/demo.vcd");
+        $dumpvars(1, tb_demo);
+`endif
         repeat(2) @(posedge clk);
         @(negedge clk); rst = 0;
         step(1,0,0,0);            // Store A5 at address 3.

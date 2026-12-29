@@ -109,7 +109,7 @@ Design is building the circuit. Verification is demonstrating that the
 circuit works against a specification. The self-checking testbench compares
 actual RTL outputs to independently computed expected outputs, and calls
 $fatal if a mismatch occurs. It is stronger than manually checking one
-waveform. The tests remain pending until RTL simulation is run.
+waveform. The exhaustive testbench has passed under Icarus Verilog; Vivado XSIM is pending. See the captured RTL evidence in results/rtl_verification.txt.
 
 ## 7. Explain the demo to an interviewer
 
@@ -120,7 +120,7 @@ I added a controlled fault injection interface and automatic scrubbing for
 correctable words. My verification plan checks every byte and every single-
 and double-bit error combination, plus memory behavior."
 
-Add actual Vivado simulation results only after you run and inspect the log.
+Use the actual Icarus verification results when discussing RTL tests. Add Vivado-specific results only after running and inspecting Vivado.
 
 ## 8. Questions to practice
 1. Why does normal parity not identify which bit is wrong?

@@ -8,20 +8,22 @@
 - Double-error response flags invalid payload, leaves memory unchanged.
 
 ## Coverage plan
-| Test | Expected checks | Status at packaging |
+| Test | Expected checks | Status after Icarus simulation |
 |---|---:|---|
-| Encoder mapping vs independent reference | 256 payloads | RTL pending |
-| No fault | 256 | Python pass; RTL pending |
-| One flipped codeword bit | 3,328 | Python pass; RTL pending |
-| Two distinct flipped codeword bits | 19,968 | Python pass; RTL pending |
-| Single error / second read scrub across every address | 208 injected cases | Python pass; RTL pending |
-| Double error persists across every address | 1,248 injected cases | Python pass; RTL pending |
-| Reset initializes all words | 16 locations (twice) | RTL pending |
-| Unique payloads / address isolation | 16 locations | Python pass; RTL pending |
-| Command collision priority and idle status | Directed | RTL pending |
+| Encoder mapping vs independent reference | 256 payloads | Icarus RTL pass |
+| No fault | 256 | Python pass; Icarus RTL pass |
+| One flipped codeword bit | 3,328 | Python pass; Icarus RTL pass |
+| Two distinct flipped codeword bits | 19,968 | Python pass; Icarus RTL pass |
+| Single error / second read scrub across every address | 208 injected cases | Python pass; Icarus RTL pass |
+| Double error persists across every address | 1,248 injected cases | Python pass; Icarus RTL pass |
+| Reset initializes all words | 16 locations (twice) | Icarus RTL pass |
+| Unique payloads / address isolation | 16 locations | Python pass; Icarus RTL pass |
+| Command collision priority and idle status | Directed | Icarus RTL pass |
 | Minimum Hamming distance | 4 | Python pass |
-| Behavioral RTL compile and run | ALL TESTS PASSED log | RTL pending |
+| Behavioral RTL compile and run | ALL TESTS PASSED log | Icarus RTL pass; XSIM pending |
 | Vivado synthesis and estimated timing | Actual report files | Pending |
+
+[Actual Icarus simulation evidence](../results/rtl_verification.txt) confirms all 23,552 core cases and 2,979 memory read checks. Vivado remains pending.
 
 Python memory coverage is a separate transaction-level model, not clocked
 RTL verification. Exhaustive one-/two-bit coverage assumes precisely those
@@ -40,9 +42,7 @@ for every possible input/control sequence.
    timing stage clearly identified.
 7. In GitHub README keep measured results separate from model expectations.
 
-Do not report "100% coverage" without a formal definition and coverage
-measurement. You may report all 23,552 specified word-level cases passed
-after the RTL testbench actually succeeds. No hardware tested claims.
+Do not report "100% coverage" without a formal definition and coverage measurement. The Icarus testbench passed all 23,552 specified word-level cases. No hardware tested claims.
 
 ## Completion sign-off (fill after your actual tool runs)
 
