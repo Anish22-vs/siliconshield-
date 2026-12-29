@@ -1,4 +1,4 @@
-# SiliconShield Lite
+# RTL Implementation of a Self-Correcting Memory System
 
 **SECDED-protected memory subsystem with error injection, correction and read scrubbing**
 
@@ -12,7 +12,7 @@ A simulation-first VLSI design written in **Verilog RTL**, with an exhaustive se
 
 ## 1. Problem and solution
 
-Digital memory can be corrupted by transient bit flips. Ordinary parity can detect certain faults but cannot identify and repair a corrupted position. SiliconShield Lite implements **Single Error Correction, Double Error Detection (SECDED)** to protect stored bytes, and automatically writes back a corrected word on a successful correctable read.
+Digital memory can be corrupted by transient bit flips. Ordinary parity can detect certain faults but cannot identify and repair a corrupted position. The memory subsystem implements **Single Error Correction, Double Error Detection (SECDED)** to protect stored bytes, and automatically writes back a corrected word on a successful correctable read.
 
 ## 2. System architecture
 
@@ -201,7 +201,7 @@ Percentages are calculated from the reported used and available counts.
 Clone or download the repository, open Vivado with Artix-7 support, and run in the Tcl Console (replace the path with your actual extracted location):
 
 ```tcl
-source {C:/Users/anish/Desktop/SiliconShield-Lite/scripts/create_project.tcl}
+source {C:/path/to/extracted-repository/scripts/create_project.tcl}
 ```
 
 The script creates an isolated project under `build/vivado` with target `xc7a35tcpg236-1`.

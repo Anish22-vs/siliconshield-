@@ -1,7 +1,7 @@
 # Genuine Vivado verification screenshots
 
 These are the actual screenshots supplied from a Vivado 2026.2 session for
-SiliconShield Lite using the Artix-7 xc7a35tcpg236-1 target. Images are
+this self-correcting memory design using the Artix-7 xc7a35tcpg236-1 target. Images are
 preserved as supplied and named by verification stage.
 
 | Screenshot | Evidence |

@@ -1,4 +1,4 @@
-SiliconShield Lite - GitHub Actions / Icarus Verilog 12.0
+RTL Implementation of a Self-Correcting Memory System - GitHub Actions / Icarus Verilog 12.0
 Source commit: 6d5ce9f559e422fae3f910d9502ab92420e22fd2
 Evidence: https://github.com/Anish22-vs/siliconshield-/actions/runs/52573076565
 Job verify: SUCCESS

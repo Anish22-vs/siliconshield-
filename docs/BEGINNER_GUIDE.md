@@ -1,4 +1,4 @@
-# SiliconShield Lite: learn from zero
+# RTL Implementation of a Self-Correcting Memory System: beginner guide
 
 ## 1. What is the problem?
 A stored binary bit can change unexpectedly. If a stored value was 1 and it
