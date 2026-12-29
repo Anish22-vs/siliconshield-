@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="382" viewBox="0 0 1010 382" role="img" aria-label="SiliconShield Lite Python reference model response sequence">
+<rect width="1010" height="382" rx="20" fill="#0d1523"/>
+<text x="30" y="42" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#f2f7ff">SiliconShield Lite | Reference model trace</text>
+<text x="30" y="67" font-family="Arial,sans-serif" font-size="13" fill="#9fb0ca">Executed Python model · Address 3 · Data 0xA5 · Not a Vivado waveform</text>
+<path d="M30 87 H980" stroke="#34445c"/>
+
+<text x="30" y="154" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="14" fill="#d7e4f5">Read response</text>
+<text x="30" y="213" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="14" fill="#d7e4f5">Single error</text>
+<text x="30" y="265" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="14" fill="#d7e4f5">Double error</text>
+<text x="30" y="317" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="14" fill="#d7e4f5">Syndrome</text>
+<rect x="202" y="105" width="145" height="232" rx="10" fill="#152236" stroke="#3b4e68"/>
+<text x="274.5" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#c5d6ee">Clean read</text>
+<text x="274.5" y="154" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#6ee7b7">0xA5</text>
+<text x="274.5" y="213" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="274.5" y="265" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="274.5" y="317" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#c5d6ee">0</text>
+<path d="M214 180 H335" stroke="#2d405a"/>
+<path d="M214 239 H335" stroke="#2d405a"/>
+<path d="M214 291 H335" stroke="#2d405a"/>
+<rect x="357" y="105" width="145" height="232" rx="10" fill="#152236" stroke="#3b4e68"/>
+<text x="429.5" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#c5d6ee">1-bit fault</text>
+<text x="429.5" y="154" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#facc15">0xA5</text>
+<text x="429.5" y="213" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#facc15">1</text>
+<text x="429.5" y="265" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="429.5" y="317" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#c5d6ee">3</text>
+<path d="M369 180 H490" stroke="#2d405a"/>
+<path d="M369 239 H490" stroke="#2d405a"/>
+<path d="M369 291 H490" stroke="#2d405a"/>
+<rect x="512" y="105" width="145" height="232" rx="10" fill="#152236" stroke="#3b4e68"/>
+<text x="584.5" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#c5d6ee">After scrub</text>
+<text x="584.5" y="154" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#6ee7b7">0xA5</text>
+<text x="584.5" y="213" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="584.5" y="265" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="584.5" y="317" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#c5d6ee">0</text>
+<path d="M524 180 H645" stroke="#2d405a"/>
+<path d="M524 239 H645" stroke="#2d405a"/>
+<path d="M524 291 H645" stroke="#2d405a"/>
+<rect x="667" y="105" width="145" height="232" rx="10" fill="#152236" stroke="#3b4e68"/>
+<text x="739.5" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#c5d6ee">2-bit fault</text>
+<text x="739.5" y="154" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#fca5a5">0x00</text>
+<text x="739.5" y="213" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="739.5" y="265" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#fca5a5">1</text>
+<text x="739.5" y="317" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#c5d6ee">6</text>
+<path d="M679 180 H800" stroke="#2d405a"/>
+<path d="M679 239 H800" stroke="#2d405a"/>
+<path d="M679 291 H800" stroke="#2d405a"/>
+<rect x="822" y="105" width="145" height="232" rx="10" fill="#152236" stroke="#3b4e68"/>
+<text x="894.5" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#c5d6ee">After rewrite</text>
+<text x="894.5" y="154" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#6ee7b7">0xA5</text>
+<text x="894.5" y="213" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="894.5" y="265" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#99abc4">0</text>
+<text x="894.5" y="317" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#c5d6ee">0</text>
+<path d="M834 180 H955" stroke="#2d405a"/>
+<path d="M834 239 H955" stroke="#2d405a"/>
+<path d="M834 291 H955" stroke="#2d405a"/>
+<text x="30" y="360" font-family="Arial,sans-serif" font-size="12" fill="#9fb0ca">Green: clean read · Yellow: corrected and scrubbed · Red: invalid payload flagged as uncorrectable</text></svg>
