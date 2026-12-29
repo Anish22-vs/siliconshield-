@@ -37,19 +37,16 @@ Here 16 words need 208 encoded storage bits for 128 useful data bits.
 ### ecc_encoder.v: combinational logic
 - `module ...`: declares the hardware component and its interface.
 - `input wire [7:0] data_in`: eight signals, one per data bit.
-- `output reg [12:0] codeword`: thirteen assigned outputs. The Verilog
-  keyword reg allows procedural assignment; it does NOT automatically imply
-  a physical register.
-- `always @*`: reevaluate the logic whenever any input changes; no clock.
-- `codeword = 13'b0`: default all bits in this evaluation; prevents
-  accidental latch inference.
-- Each `codeword[n] = data_in[m]` connects a data bit to a known position.
-- Each XOR assignment calculates parity for its group, excluding the parity
-  bit being written. They contain only previously placed data bits.
+- `output wire [12:0] codeword`: thirteen combinational outputs, driven
+  by continuous assignments.
+- Each `assign codeword[n] = data_in[m]` connects a data bit to a known
+  codeword position. An assign statement continuously drives a wire.
+- Four more assign statements compute the parity groups from the input
+  data bits. Their XOR expressions represent parallel combinational logic.
 - `^codeword[11:0]` is reduction XOR: one bit from all twelve inputs.
   The resulting overall parity gives the complete thirteen-bit word even parity.
-- Blocking assignments (=) suit this combinational code because intermediate
-  values are immediately available in procedural order.
+- Continuous assignments settle from the initial inputs, including a constant
+  zero byte; no clock or stored encoder state is needed.
 
 ### ecc_decoder.v: combinational verification
 - `wire overall_odd = ^codeword`: XOR all 13 stored bits.
@@ -131,7 +128,7 @@ Add actual Vivado simulation results only after you run and inspect the log.
 3. What is the difference between position 3 and Verilog index 2?
 4. How does an XOR mask flip a bit?
 5. Why do we distinguish read_valid from data validity?
-6. Why use nonblocking assignments for memory and blocking for combinational?
+6. Why use nonblocking assignments for memory and blocking for a procedural combinational block?
 7. How is a corrected word scrubbed? Why shouldn't uncorrectable data be scrubbed?
 8. What does the testbench check? What is the reference model?
 9. What is a synthesis report? What is timing slack?
